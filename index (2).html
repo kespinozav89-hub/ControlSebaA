@@ -1,0 +1,2896 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>Control N°2: Grupos Funcionales · Química Orgánica II° Medio</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (clean white + pastel trio: pink, yellow, green) */
+      --background: #ffffff;
+      --surface-container-low: #ffffff;
+      --surface-container: #fef6f9;
+      --surface-container-high: #fdeaf2;
+
+      --pastel-pink: #fdeaf2;
+      --pastel-pink-border: #f5bfd6;
+      --pastel-yellow: #fef7d6;
+      --pastel-yellow-border: #f3d778;
+      --pastel-green: #e7f6ed;
+      --pastel-green-border: #a8dfc0;
+
+      /* Ink */
+      --on-surface: #251b24;
+      --on-surface-variant: #594b56;
+
+      /* Rules */
+      --outline: #9e8a98;
+      --outline-variant: #eadce5;
+
+      /* Accents (WCAG AA compliant) */
+      --primary: #be2b6b;
+      --primary-hover: #a12059;
+      --on-primary: #ffffff;
+      --primary-container: #fdeaf2;
+      --on-primary-container: #7a1441;
+
+      --secondary: #1e7147;
+      --secondary-hover: #175938;
+      --on-secondary: #ffffff;
+      --secondary-container: #e7f6ed;
+      --on-secondary-container: #144d30;
+
+      --tertiary: #8a5e00;
+      --tertiary-fill: #f0be2d;
+      --tertiary-container: #fef7d6;
+      --on-tertiary-container: #5c3e00;
+
+      --error: #b82925;
+      --on-error: #ffffff;
+      --error-container: #fdeaea;
+
+      /* Data series */
+      --data-1: #be2b6b;
+      --data-2: #1e7147;
+      --data-3: #8a5e00;
+      --data-4: #6b4e9b;
+      --data-context: #d6c8d2;
+
+      /* Semantic */
+      --positive: #1e7147;
+      --warning: #8a5e00;
+      --focus: #be2b6b;
+
+      /* Fonts */
+      --font-headline: 'DM Sans', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-label: 'DM Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 1.125rem;
+      --rounded-lg: 1.75rem;
+      --rounded-full: 9999px;
+
+      /* Tinted pastel shadows */
+      --shadow-pink: 0 6px 20px rgb(190 43 107 / 0.11);
+      --shadow-pink-deep: 0 10px 28px rgb(190 43 107 / 0.22);
+      --shadow-green: 0 6px 20px rgb(30 113 71 / 0.11);
+      --shadow-yellow: 0 6px 20px rgb(212 162 24 / 0.15);
+      --shadow-neutral: 0 8px 28px rgb(37 27 36 / 0.14);
+
+      /* Overlay */
+      --backdrop: rgb(37 27 36 / 0.52);
+
+      /* Motion */
+      --pop-scale: scale(1.025);
+      --lift: translateY(-3px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Pastel ambient top strip (pure CSS, zero decorative clutter) */
+    .pastel-ribbon {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      height: var(--space-sm);
+      width: 100%;
+    }
+    .pastel-ribbon span:nth-child(1) { background-color: var(--pastel-pink-border); }
+    .pastel-ribbon span:nth-child(2) { background-color: var(--pastel-yellow-border); }
+    .pastel-ribbon span:nth-child(3) { background-color: var(--pastel-green-border); }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1100px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Typography */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--on-surface-variant);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Badges & Chips */
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .pill-pink {
+      background-color: var(--pastel-pink);
+      color: var(--on-primary-container);
+    }
+    .pill-yellow {
+      background-color: var(--pastel-yellow);
+      color: var(--on-tertiary-container);
+    }
+    .pill-green {
+      background-color: var(--pastel-green);
+      color: var(--on-secondary-container);
+    }
+    .pill-error {
+      background-color: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Cards */
+    .card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      border: 1px solid var(--outline-variant);
+    }
+    .card-yellow {
+      box-shadow: var(--shadow-yellow);
+    }
+    .card-green {
+      box-shadow: var(--shadow-green);
+    }
+    .hero-panel {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-pink);
+      border: 1px solid var(--pastel-pink-border);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: none;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+    }
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+      box-shadow: var(--shadow-pink-deep);
+    }
+
+    .btn-secondary {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-green);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--secondary-hover);
+    }
+
+    .btn-soft-pink {
+      background-color: var(--pastel-pink);
+      color: var(--on-primary-container);
+      border: 1px solid var(--pastel-pink-border);
+    }
+    .btn-soft-pink:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn-soft-yellow {
+      background-color: var(--pastel-yellow);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--pastel-yellow-border);
+    }
+
+    .btn-soft-green {
+      background-color: var(--pastel-green);
+      color: var(--on-secondary-container);
+      border: 1px solid var(--pastel-green-border);
+    }
+
+    .btn-outline {
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: 1.5px solid var(--outline);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+    .text-input, .select-input {
+      width: 100%;
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 1.5px solid var(--outline);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .select-input {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+    .text-input:focus, .select-input:focus {
+      background-color: var(--background);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--pastel-pink);
+      outline: none;
+    }
+    .text-input.input-error, .select-input.input-error {
+      border-color: var(--error);
+      background-color: var(--error-container);
+    }
+
+    .inline-error {
+      color: var(--error);
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    /* Login Screen */
+    .login-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .login-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .login-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .meta-tile {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .meta-tile-pink {
+      background-color: var(--pastel-pink);
+      color: var(--on-primary-container);
+    }
+    .meta-tile-yellow {
+      background-color: var(--pastel-yellow);
+      color: var(--on-tertiary-container);
+    }
+    .meta-tile-green {
+      background-color: var(--pastel-green);
+      color: var(--on-secondary-container);
+    }
+    .meta-value {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 1.25rem;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .meta-caption {
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .login-form {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .rules-card {
+      background-color: var(--pastel-yellow);
+      border: 1.5px solid var(--pastel-yellow-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-yellow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .rules-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      color: var(--on-tertiary-container);
+      font-size: 0.93rem;
+    }
+    .rules-list strong {
+      color: var(--on-surface);
+    }
+
+    /* Exam Top Bar & Navigation */
+    .exam-topbar {
+      background-color: var(--background);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      border: 1.5px solid var(--pastel-green-border);
+      box-shadow: var(--shadow-green);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .student-identity {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .student-name-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+    .topbar-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: var(--pastel-green);
+      color: var(--on-secondary-container);
+      border: 1.5px solid var(--pastel-green-border);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .timer-pill[data-urgency="warn"] {
+      background-color: var(--pastel-yellow);
+      color: var(--on-tertiary-container);
+      border-color: var(--pastel-yellow-border);
+    }
+    .timer-pill[data-urgency="critical"] {
+      background-color: var(--error-container);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    .section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: var(--background);
+      border: 1.5px solid var(--outline-variant);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-chip:hover {
+      transform: var(--pop-scale);
+      background-color: var(--pastel-pink);
+    }
+
+    /* Section Headers */
+    .exam-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .section-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .banner-pink {
+      background-color: var(--pastel-pink);
+      border: 1px solid var(--pastel-pink-border);
+    }
+    .banner-yellow {
+      background-color: var(--pastel-yellow);
+      border: 1px solid var(--pastel-yellow-border);
+    }
+    .banner-green {
+      background-color: var(--pastel-green);
+      border: 1px solid var(--pastel-green-border);
+    }
+
+    /* Item I Interactive SVG Molecule */
+    .molecule-stage {
+      background-color: var(--background);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      overflow-x: auto;
+    }
+    .molecule-svg {
+      display: block;
+      width: 100%;
+      min-width: 620px;
+      height: auto;
+    }
+    .chem-bond {
+      stroke: var(--on-surface);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+    }
+    .chem-atom {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 16px;
+      fill: var(--on-surface);
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+    .chem-atom-accent {
+      fill: var(--primary);
+    }
+    .chem-atom-green {
+      fill: var(--secondary);
+    }
+    .chem-sub {
+      font-size: 11px;
+    }
+
+    .fg-hotspot {
+      cursor: pointer;
+    }
+    .fg-ring {
+      fill: var(--pastel-yellow);
+      fill-opacity: 0.25;
+      stroke: var(--outline);
+      stroke-width: 2;
+      stroke-dasharray: 6 5;
+      transition: fill-opacity var(--dur-micro) var(--ease-out),
+                  stroke var(--dur-micro) var(--ease-out),
+                  stroke-width var(--dur-micro) var(--ease-out);
+    }
+    .fg-hotspot:hover .fg-ring {
+      fill: var(--pastel-pink);
+      fill-opacity: 0.45;
+      stroke: var(--primary);
+    }
+    .fg-hotspot[data-circled="true"] .fg-ring {
+      fill: var(--pastel-pink);
+      fill-opacity: 0.45;
+      stroke: var(--primary);
+      stroke-width: 3.5;
+      stroke-dasharray: none;
+    }
+    .fg-hotspot[data-circled="true"][data-tint="green"] .fg-ring {
+      fill: var(--pastel-green);
+      stroke: var(--secondary);
+    }
+    .fg-hotspot[data-circled="true"][data-tint="yellow"] .fg-ring {
+      fill: var(--pastel-yellow);
+      stroke: var(--tertiary);
+    }
+    .fg-badge-bg {
+      fill: var(--surface-container);
+      stroke: var(--outline);
+      stroke-width: 1.5;
+    }
+    .fg-hotspot[data-circled="true"] .fg-badge-bg {
+      fill: var(--primary);
+      stroke: var(--primary);
+    }
+    .fg-hotspot[data-circled="true"][data-tint="green"] .fg-badge-bg {
+      fill: var(--secondary);
+      stroke: var(--secondary);
+    }
+    .fg-hotspot[data-circled="true"][data-tint="yellow"] .fg-badge-bg {
+      fill: var(--tertiary);
+      stroke: var(--tertiary);
+    }
+    .fg-badge-text {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 12px;
+      fill: var(--on-surface);
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+    .fg-hotspot[data-circled="true"] .fg-badge-text {
+      fill: var(--on-primary);
+    }
+
+    .fg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .fg-card {
+      background-color: var(--background);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      box-shadow: var(--shadow-pink);
+    }
+    .fg-card:nth-child(3n+2) { box-shadow: var(--shadow-yellow); }
+    .fg-card:nth-child(3n+3) { box-shadow: var(--shadow-green); }
+    .fg-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Item II Multiple Choice */
+    .mc-grid {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .question-card {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .question-card:nth-child(3n+2) { box-shadow: var(--shadow-yellow); }
+    .question-card:nth-child(3n+3) { box-shadow: var(--shadow-green); }
+
+    .question-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .question-text {
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .structure-box {
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      overflow-x: auto;
+    }
+    .structure-svg-sm {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+    }
+
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline-variant);
+      background-color: var(--background);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-short) var(--ease-bounce);
+    }
+    .option-btn:hover {
+      background-color: var(--pastel-pink);
+      border-color: var(--pastel-pink-border);
+      transform: translateX(3px);
+    }
+    .option-btn[aria-checked="true"] {
+      background-color: var(--pastel-pink);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--pastel-pink);
+    }
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      border-radius: var(--rounded-full);
+      background-color: var(--pastel-yellow);
+      color: var(--on-tertiary-container);
+      font-weight: 800;
+      font-size: 0.875rem;
+    }
+    .option-btn[aria-checked="true"] .option-letter {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Item III Challenge */
+    .challenge-card {
+      background-color: var(--background);
+      border: 1.5px solid var(--pastel-yellow-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-yellow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .clue-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .clue-pill {
+      background-color: var(--pastel-yellow);
+      color: var(--on-tertiary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    /* Item IV Development */
+    .dev-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .dev-card {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-green);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .dev-card:nth-child(even) {
+      box-shadow: var(--shadow-pink);
+    }
+    .fragment-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .frag-btn {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--pastel-green-border);
+      background-color: var(--pastel-green);
+      color: var(--on-secondary-container);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .frag-btn:hover {
+      transform: var(--pop-scale);
+      background-color: var(--pastel-yellow);
+      border-color: var(--pastel-yellow-border);
+      color: var(--on-tertiary-container);
+    }
+    .formula-preview {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Submit Panel */
+    .submit-panel {
+      background-color: var(--pastel-green);
+      border: 1.5px solid var(--pastel-green-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-green);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .submit-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Results Screen */
+    .results-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .grade-display-card {
+      background-color: var(--pastel-pink);
+      border: 2px solid var(--pastel-pink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .grade-display-card[data-passed="true"] {
+      background-color: var(--pastel-green);
+      border-color: var(--pastel-green-border);
+    }
+    .grade-number {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: clamp(3rem, 2.2rem + 2.5vw, 4.2rem);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .scale-meter {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .scale-track {
+      position: relative;
+      height: 14px;
+      border-radius: var(--rounded-full);
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      overflow: hidden;
+    }
+    .scale-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background-color: var(--primary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .grade-display-card[data-passed="true"] .scale-fill {
+      background-color: var(--secondary);
+    }
+    .scale-threshold {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 60%;
+      width: 2px;
+      background-color: var(--on-surface);
+    }
+    .scale-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .summary-tile {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      box-shadow: var(--shadow-yellow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .review-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .review-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+    }
+    .review-row[data-status="correct"] {
+      background-color: var(--pastel-green);
+      border-color: var(--pastel-green-border);
+    }
+    .review-row[data-status="partial"] {
+      background-color: var(--pastel-yellow);
+      border-color: var(--pastel-yellow-border);
+    }
+    .review-row[data-status="wrong"] {
+      background-color: var(--pastel-pink);
+      border-color: var(--pastel-pink-border);
+    }
+
+    /* Modals (Anti-cheat warning & sanction) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: var(--backdrop);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-lg);
+      z-index: 1000;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      background-color: var(--background);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-neutral);
+      border: 2px solid var(--pastel-yellow-border);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      animation: popIn var(--dur-short) var(--ease-bounce);
+    }
+    .modal-card[data-severity="sanction"] {
+      border-color: var(--error);
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @media (max-width: 780px) {
+      .login-layout, .results-hero {
+        grid-template-columns: 1fr;
+      }
+      .login-meta-grid {
+        grid-template-columns: 1fr;
+      }
+      .dev-grid {
+        grid-template-columns: 1fr;
+      }
+      .review-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .hero-panel, .card, .question-card, .dev-card {
+        padding: var(--space-md);
+      }
+      .exam-topbar {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="pastel-ribbon" aria-hidden="true">
+    <span></span><span></span><span></span>
+  </div>
+
+  <main class="page-grid">
+    <!-- ==================== PANTALLA DE INICIO DE SESIÓN ==================== -->
+    <section id="login-screen" aria-labelledby="login-title">
+      <div class="login-layout">
+        <div class="hero-panel">
+          <div class="login-header">
+            <span class="pill-badge pill-pink">Química Orgánica · II° Medio</span>
+            <h1 id="login-title" class="display">Control N°2: <em>Grupos</em> Funcionales</h1>
+            <p style="margin:0; color: var(--on-surface-variant);">
+              Identificación de funciones orgánicas, propiedades y nomenclatura IUPAC. Profesora Katherine Espinoza V.
+            </p>
+          </div>
+
+          <div class="login-meta-grid">
+            <div class="meta-tile meta-tile-pink">
+              <span class="meta-value">35 pts</span>
+              <span class="meta-caption">Puntaje ideal</span>
+            </div>
+            <div class="meta-tile meta-tile-yellow">
+              <span class="meta-value">40:00</span>
+              <span class="meta-caption">Tiempo máximo</span>
+            </div>
+            <div class="meta-tile meta-tile-green">
+              <span class="meta-value">1,2 – 7,0</span>
+              <span class="meta-caption">Escala al 60%</span>
+            </div>
+          </div>
+
+          <form id="login-form" class="login-form" onsubmit="return handleLoginSubmit(event);" novalidate>
+            <div class="field-group">
+              <label for="student-name" class="field-label">Nombre completo del estudiante</label>
+              <input
+                type="text"
+                id="student-name"
+                class="text-input"
+                autocomplete="name"
+                placeholder="Ej.: Sofía Martínez Rojas"
+                required
+              >
+            </div>
+
+            <div class="field-group">
+              <label for="student-course" class="field-label">Curso</label>
+              <select id="student-course" class="select-input" required>
+                <option value="" disabled selected>Selecciona tu curso…</option>
+                <option value="II° Medio A">II° Medio A</option>
+                <option value="II° Medio B">II° Medio B</option>
+                <option value="II° Medio C">II° Medio C</option>
+              </select>
+            </div>
+
+            <p id="login-error" class="inline-error hidden" role="alert"></p>
+
+            <div>
+              <button type="submit" id="btn-start-exam" class="btn btn-primary">
+                Comenzar Evaluación
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="rules-card" aria-labelledby="rules-title">
+          <span class="pill-badge pill-green">Reglamento del Control</span>
+          <h2 id="rules-title" class="subhead">Instrucciones y Supervisión</h2>
+          <ul class="rules-list">
+            <li><strong>Duración:</strong> Dispones de <strong>40 minutos</strong> continuos. Al llegar a 00:00 el control se enviará automáticamente.</li>
+            <li><strong>Estructura:</strong> 4 ítems evaluativos (Identificación de 6 grupos, 10 alternativas, 1 desafío y 8 ejercicios de desarrollo).</li>
+            <li><strong>Supervisión anti-trampa:</strong> No cambies de pestaña ni abandones la ventana durante la evaluación.</li>
+            <li><strong>1° intento de infracción:</strong> Recibirás <strong>1 advertencia emergente</strong> única.</li>
+            <li><strong>2° intento de infracción:</strong> Se <strong>cierra automáticamente</strong> la evaluación, se envía con tus respuestas guardadas hasta ese momento y se muestra tu calificación final.</li>
+            <li><strong>Escala de notas:</strong> Nota mínima <strong>1,2</strong>, nota máxima <strong>7,0</strong> y nota de aprobación <strong>4,0</strong> al <strong>60% de exigencia</strong> (21 puntos).</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== PANTALLA DE EVALUACIÓN ACTIVA ==================== -->
+    <section id="exam-screen" class="hidden" aria-label="Evaluación en curso">
+      <div class="exam-topbar">
+        <div class="student-identity">
+          <span class="kicker">Control N°2 · Grupos Funcionales</span>
+          <span id="active-student-display" class="student-name-title">—</span>
+        </div>
+
+        <div class="topbar-metrics">
+          <span id="progress-pill" class="pill-badge pill-pink">0 / 25 respondidas</span>
+          <span id="supervision-pill" class="pill-badge pill-yellow">Supervisión: 0/2 avisos</span>
+          <div id="timer-pill" class="timer-pill" data-urgency="normal" aria-live="polite">
+            <span>Tiempo:</span>
+            <span id="timer-display">40:00</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="section-nav" aria-label="Navegación por ítems">
+        <button type="button" class="nav-chip" onclick="scrollToSection('sec-item-1')">Ítem I · Grupos (6 pts)</button>
+        <button type="button" class="nav-chip" onclick="scrollToSection('sec-item-2')">Ítem II · Alternativas (10 pts)</button>
+        <button type="button" class="nav-chip" onclick="scrollToSection('sec-item-3')">Ítem III · Desafío (3 pts)</button>
+        <button type="button" class="nav-chip" onclick="scrollToSection('sec-item-4')">Ítem IV · Desarrollo (16 pts)</button>
+      </nav>
+
+      <!-- ÍTEM I -->
+      <section id="sec-item-1" class="exam-section" aria-labelledby="item1-heading">
+        <div class="section-banner banner-pink">
+          <div>
+            <span class="kicker">Ítem I · Reconocimiento estructural</span>
+            <h2 id="item1-heading" class="section-title">Identifica 6 grupos funcionales distintos</h2>
+          </div>
+          <span class="pill-badge pill-yellow">6 puntos</span>
+        </div>
+
+        <div class="card">
+          <p style="margin-top:0;">
+            Haz clic sobre cada grupo funcional en la molécula para <strong>encerrarlo en un círculo</strong> y luego selecciona su nombre correcto en las tarjetas inferiores.
+          </p>
+
+          <div class="molecule-stage">
+            <svg class="molecule-svg" viewBox="0 0 920 290" role="img" aria-label="Molécula orgánica polifuncional con seis grupos funcionales para identificar">
+              <!-- Backbone bonds -->
+              <line class="chem-bond" x1="145" y1="145" x2="220" y2="145" />
+              <line class="chem-bond" x1="220" y1="145" x2="305" y2="145" />
+              <line class="chem-bond" x1="305" y1="145" x2="390" y2="145" />
+              <line class="chem-bond" x1="390" y1="145" x2="475" y2="145" />
+              <line class="chem-bond" x1="475" y1="145" x2="560" y2="145" />
+              <line class="chem-bond" x1="560" y1="145" x2="645" y2="145" />
+              <line class="chem-bond" x1="645" y1="145" x2="730" y2="145" />
+
+              <!-- Functional group bonds -->
+              <!-- G1: Carboxylic acid -COOH at C1 (145,145) -->
+              <line class="chem-bond" x1="140" y1="130" x2="140" y2="82" />
+              <line class="chem-bond" x1="150" y1="130" x2="150" y2="82" />
+              <line class="chem-bond" x1="130" y1="145" x2="86" y2="145" />
+
+              <!-- G2: Amine -NH2 at C2 (220,145) -->
+              <line class="chem-bond" x1="220" y1="162" x2="220" y2="212" />
+
+              <!-- G3: Alcohol -OH at C4 (390,145) -->
+              <line class="chem-bond" x1="390" y1="128" x2="390" y2="78" />
+
+              <!-- G4: Ketone =O at C5 (475,145) -->
+              <line class="chem-bond" x1="470" y1="162" x2="470" y2="212" />
+              <line class="chem-bond" x1="480" y1="162" x2="480" y2="212" />
+
+              <!-- G5: Halide -Br at C6 (560,145) -->
+              <line class="chem-bond" x1="560" y1="128" x2="560" y2="78" />
+
+              <!-- G6: Ester -C(=O)-O-CH3 at C8 (730,145) -->
+              <line class="chem-bond" x1="725" y1="128" x2="725" y2="80" />
+              <line class="chem-bond" x1="735" y1="128" x2="735" y2="80" />
+              <line class="chem-bond" x1="746" y1="145" x2="795" y2="145" />
+              <line class="chem-bond" x1="825" y1="155" x2="862" y2="188" />
+
+              <!-- Atoms -->
+              <text class="chem-atom chem-atom-accent" x="62" y="145">HO</text>
+              <text class="chem-atom chem-atom-accent" x="145" y="64">O</text>
+              <text class="chem-atom" x="145" y="145">C</text>
+
+              <text class="chem-atom" x="220" y="145">CH</text>
+              <text class="chem-atom chem-atom-green" x="220" y="232">NH<tspan class="chem-sub" dy="4">2</tspan></text>
+
+              <text class="chem-atom" x="305" y="145">CH<tspan class="chem-sub" dy="4">2</tspan></text>
+
+              <text class="chem-atom" x="390" y="145">CH</text>
+              <text class="chem-atom chem-atom-accent" x="390" y="60">OH</text>
+
+              <text class="chem-atom" x="475" y="145">C</text>
+              <text class="chem-atom chem-atom-accent" x="475" y="232">O</text>
+
+              <text class="chem-atom" x="560" y="145">CH</text>
+              <text class="chem-atom chem-atom-green" x="560" y="60">Br</text>
+
+              <text class="chem-atom" x="645" y="145">CH<tspan class="chem-sub" dy="4">2</tspan></text>
+
+              <text class="chem-atom" x="730" y="145">C</text>
+              <text class="chem-atom chem-atom-accent" x="730" y="62">O</text>
+              <text class="chem-atom chem-atom-accent" x="812" y="145">O</text>
+              <text class="chem-atom" x="880" y="205">CH<tspan class="chem-sub" dy="4">3</tspan></text>
+
+              <!-- 6 Clickable Functional Group Zones -->
+              <g class="fg-hotspot" id="fg-spot-1" data-circled="false" data-tint="pink" tabindex="0" role="button" aria-pressed="false" aria-label="Encerrar grupo funcional 1" onclick="toggleCircle(1)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCircle(1);}">
+                <ellipse class="fg-ring" cx="106" cy="112" rx="64" ry="64" />
+                <circle class="fg-badge-bg" cx="50" cy="64" r="13" />
+                <text class="fg-badge-text" x="50" y="64">1</text>
+              </g>
+
+              <g class="fg-hotspot" id="fg-spot-2" data-circled="false" data-tint="green" tabindex="0" role="button" aria-pressed="false" aria-label="Encerrar grupo funcional 2" onclick="toggleCircle(2)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCircle(2);}">
+                <circle class="fg-ring" cx="220" cy="224" r="38" />
+                <circle class="fg-badge-bg" cx="262" cy="242" r="13" />
+                <text class="fg-badge-text" x="262" y="242">2</text>
+              </g>
+
+              <g class="fg-hotspot" id="fg-spot-3" data-circled="false" data-tint="yellow" tabindex="0" role="button" aria-pressed="false" aria-label="Encerrar grupo funcional 3" onclick="toggleCircle(3)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCircle(3);}">
+                <circle class="fg-ring" cx="390" cy="66" r="36" />
+                <circle class="fg-badge-bg" cx="430" cy="44" r="13" />
+                <text class="fg-badge-text" x="430" y="44">3</text>
+              </g>
+
+              <g class="fg-hotspot" id="fg-spot-4" data-circled="false" data-tint="pink" tabindex="0" role="button" aria-pressed="false" aria-label="Encerrar grupo funcional 4" onclick="toggleCircle(4)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCircle(4);}">
+                <ellipse class="fg-ring" cx="475" cy="190" rx="38" ry="62" />
+                <circle class="fg-badge-bg" cx="518" cy="238" r="13" />
+                <text class="fg-badge-text" x="518" y="238">4</text>
+              </g>
+
+              <g class="fg-hotspot" id="fg-spot-5" data-circled="false" data-tint="green" tabindex="0" role="button" aria-pressed="false" aria-label="Encerrar grupo funcional 5" onclick="toggleCircle(5)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCircle(5);}">
+                <circle class="fg-ring" cx="560" cy="66" r="36" />
+                <circle class="fg-badge-bg" cx="600" cy="44" r="13" />
+                <text class="fg-badge-text" x="600" y="44">5</text>
+              </g>
+
+              <g class="fg-hotspot" id="fg-spot-6" data-circled="false" data-tint="yellow" tabindex="0" role="button" aria-pressed="false" aria-label="Encerrar grupo funcional 6" onclick="toggleCircle(6)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCircle(6);}">
+                <ellipse class="fg-ring" cx="772" cy="112" rx="64" ry="64" />
+                <circle class="fg-badge-bg" cx="828" cy="64" r="13" />
+                <text class="fg-badge-text" x="828" y="64">6</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div id="fg-cards-container" class="fg-grid"></div>
+      </section>
+
+      <!-- ÍTEM II -->
+      <section id="sec-item-2" class="exam-section" aria-labelledby="item2-heading">
+        <div class="section-banner banner-yellow">
+          <div>
+            <span class="kicker">Ítem II · Selección múltiple</span>
+            <h2 id="item2-heading" class="section-title">Responde seleccionando la alternativa correcta</h2>
+          </div>
+          <span class="pill-badge pill-pink">10 puntos</span>
+        </div>
+
+        <div id="mc-questions-container" class="mc-grid"></div>
+      </section>
+
+      <!-- ÍTEM III -->
+      <section id="sec-item-3" class="exam-section" aria-labelledby="item3-heading">
+        <div class="section-banner banner-green">
+          <div>
+            <span class="kicker">Ítem III · Desafío de nomenclatura</span>
+            <h2 id="item3-heading" class="section-title">Deduce el nombre del hidrocarburo</h2>
+          </div>
+          <span class="pill-badge pill-yellow">3 puntos</span>
+        </div>
+
+        <div class="challenge-card">
+          <p style="margin:0; font-weight:600;">
+            ¿Cuál será el nombre IUPAC de un hidrocarburo que cumple simultáneamente con todas estas características?
+          </p>
+          <div class="clue-grid">
+            <div class="clue-pill">Cadena principal de 6 carbonos</div>
+            <div class="clue-pill">Presenta 2 insaturaciones</div>
+            <div class="clue-pill">Tiene 3 radicales alquilo</div>
+            <div class="clue-pill">Fórmula molecular: C₁₂H₂₂</div>
+          </div>
+
+          <div class="field-group">
+            <label for="challenge-answer" class="field-label">Nombre IUPAC del hidrocarburo</label>
+            <input
+              type="text"
+              id="challenge-answer"
+              class="text-input"
+              placeholder="Ej.: 3,3,4-trietil-1,5-hexadieno"
+              oninput="handleChallengeInput(this.value)"
+            >
+          </div>
+          <p style="margin:0; font-size:0.875rem; color: var(--on-surface-variant);">
+            Consejo: verifica que los localizadores, las insaturaciones (dobles o triples enlaces) y los tres radicales sumen 12 átomos de carbono en total.
+          </p>
+        </div>
+      </section>
+
+      <!-- ÍTEM IV -->
+      <section id="sec-item-4" class="exam-section" aria-labelledby="item4-heading">
+        <div class="section-banner banner-pink">
+          <div>
+            <span class="kicker">Ítem IV · Desarrollo IUPAC</span>
+            <h2 id="item4-heading" class="section-title">Nombra las estructuras y construye las fórmulas</h2>
+          </div>
+          <span class="pill-badge pill-green">16 puntos (2 pts c/u)</span>
+        </div>
+
+        <div id="dev-questions-container" class="dev-grid"></div>
+      </section>
+
+      <!-- PANEL DE ENVÍO -->
+      <div class="submit-panel">
+        <div>
+          <p id="submit-summary-text" style="margin:0; font-weight:700; color: var(--on-secondary-container);">
+            Revisa tus respuestas antes de finalizar.
+          </p>
+          <p style="margin:0; font-size:0.875rem; color: var(--on-secondary-container);">
+            Al enviar se calculará tu puntaje sobre 35 puntos y tu nota en escala 1,2 a 7,0 (60% exigencia).
+          </p>
+        </div>
+        <div class="submit-actions">
+          <button type="button" id="btn-submit-exam" class="btn btn-primary" onclick="handleManualSubmit(this)">
+            Finalizar y Enviar Evaluación
+          </button>
+          <button type="button" id="btn-cancel-submit" class="btn btn-outline hidden" onclick="cancelManualSubmit()">
+            Seguir revisando
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANTALLA DE RESULTADOS ==================== -->
+    <section id="results-screen" class="hidden" aria-labelledby="results-title">
+      <div class="hero-panel">
+        <div class="results-hero">
+          <div style="display:flex; flex-direction:column; gap: var(--space-sm);">
+            <span id="result-reason-badge" class="pill-badge pill-green">Evaluación Finalizada</span>
+            <h1 id="results-title" class="display">Resultado de <em>Evaluación</em></h1>
+            <p id="result-student-meta" style="margin:0; font-weight:700; color: var(--on-surface);"></p>
+            <p id="result-status-note" style="margin:0; color: var(--on-surface-variant);"></p>
+
+            <div style="display:flex; flex-wrap:wrap; gap: var(--space-sm); margin-top: var(--space-sm);">
+              <button type="button" class="btn btn-secondary" onclick="downloadReport()">
+                Descargar reporte (.txt)
+              </button>
+              <button type="button" id="btn-reset-exam" class="btn btn-outline" onclick="handleResetExam(this)">
+                Nueva evaluación
+              </button>
+            </div>
+          </div>
+
+          <div id="grade-card" class="grade-display-card" data-passed="false">
+            <span class="kicker">Calificación Final</span>
+            <span id="final-grade-value" class="grade-number">1,2</span>
+            <span id="final-grade-chip" class="pill-badge pill-pink">En proceso</span>
+            <span id="final-score-detail" class="mono" style="font-weight:700;">0 / 35 puntos (0,0%)</span>
+
+            <div class="scale-meter">
+              <div class="scale-track">
+                <div id="scale-fill-bar" class="scale-fill" style="width: 0%;"></div>
+                <div class="scale-threshold" title="60% de exigencia (21 pts = Nota 4,0)"></div>
+              </div>
+              <div class="scale-labels">
+                <span>1,2 (0 pts)</span>
+                <span>4,0 (21 pts · 60%)</span>
+                <span>7,0 (35 pts)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="section-breakdown-grid" class="summary-grid" style="margin-top: var(--space-lg);"></div>
+
+      <div class="card" style="margin-top: var(--space-lg);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <h2 class="section-title">Corrección detallada por pregunta</h2>
+          <span class="pill-badge pill-yellow">Incluye pauta oficial</span>
+        </div>
+        <div id="review-list" class="review-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODAL ANTI-TRAMPA ==================== -->
+  <div id="proctor-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="modal-card" class="modal-card" data-severity="warning">
+      <span id="modal-badge" class="pill-badge pill-yellow">Advertencia 1 de 2</span>
+      <h2 id="modal-title" class="section-title">Cambio de pestaña o pérdida de foco detectado</h2>
+      <p id="modal-body" style="margin:0; color: var(--on-surface-variant);"></p>
+      <div id="modal-sanction-summary" class="hidden" style="background-color: var(--pastel-pink); border-radius: var(--rounded); padding: var(--space-md);"></div>
+      <div style="display:flex; justify-content:flex-end; margin-top: var(--space-xs);">
+        <button type="button" id="modal-action-btn" class="btn btn-primary" onclick="handleModalAction()">
+          Entendido, continuar evaluación
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // ==================== DATOS DEL CONTROL N°2 ====================
+    const TOTAL_TIME_SECONDS = 40 * 60; // 40 minutos
+    const MAX_SCORE = 35;
+    const DEMAND_RATIO = 0.60; // 60% de exigencia -> 21 pts = 4,0
+    const MIN_GRADE = 1.2;
+    const MAX_GRADE = 7.0;
+
+    const FG_OPTIONS = [
+      `Ácido carboxílico`,
+      `Alcohol`,
+      `Aldehído`,
+      `Amida`,
+      `Amina`,
+      `Cetona`,
+      `Éster`,
+      `Éter`,
+      `Halogenuro (haluro)`,
+      `Nitrilo`
+    ];
+
+    const ITEM1_GROUPS = [
+      { id: 1, label: `Grupo 1 (extremo izquierdo)`, correct: `Ácido carboxílico`, formula: `-COOH` },
+      { id: 2, label: `Grupo 2 (inferior C2)`, correct: `Amina`, formula: `-NH₂` },
+      { id: 3, label: `Grupo 3 (superior C4)`, correct: `Alcohol`, formula: `-OH` },
+      { id: 4, label: `Grupo 4 (inferior C5)`, correct: `Cetona`, formula: `-C(=O)-` },
+      { id: 5, label: `Grupo 5 (superior C6)`, correct: `Halogenuro (haluro)`, formula: `-Br` },
+      { id: 6, label: `Grupo 6 (extremo derecho)`, correct: `Éster`, formula: `-COOCH₃` }
+    ];
+
+    const MC_QUESTIONS = [
+      {
+        id: 1,
+        prompt: `¿Cuál de los siguientes compuestos orgánicos corresponde a un éster?`,
+        svgType: null,
+        options: [
+          { letter: `A`, text: `CH₃ − CH₂ − CHO` },
+          { letter: `B`, text: `CH₃ − O − CH₃` },
+          { letter: `C`, text: `CH₃ − CO − CH₃` },
+          { letter: `D`, text: `CH₃ − CH₂ − COOH` },
+          { letter: `E`, text: `CH₃ − COOCH₃` }
+        ],
+        correct: `E`,
+        explanation: `Un éster presenta el grupo -COO- unido a dos cadenas carbonadas (R-COO-R'), como CH₃-COOCH₃ (etanoato de metilo).`
+      },
+      {
+        id: 2,
+        prompt: `La siguiente estructura representa un compuesto orgánico. ¿A qué función orgánica corresponde?`,
+        svgType: `q2_alcohol`,
+        options: [
+          { letter: `A`, text: `Aldehído` },
+          { letter: `B`, text: `Cetona` },
+          { letter: `C`, text: `Alcohol` },
+          { letter: `D`, text: `Éster` },
+          { letter: `E`, text: `Ácido carboxílico` }
+        ],
+        correct: `C`,
+        explanation: `La estructura presenta un grupo hidroxilo (-OH) unido a un carbono saturado (butan-2-ol), lo que corresponde a un alcohol.`
+      },
+      {
+        id: 3,
+        prompt: `Un determinado compuesto químico está formado por carbono, hidrógeno y oxígeno. Presenta un grupo carbonilo ubicado en el extremo de la cadena carbonada, unido a un átomo de hidrógeno. Considerando estas características estructurales, se puede deducir que el compuesto corresponde a:`,
+        svgType: null,
+        options: [
+          { letter: `A`, text: `Una cetona.` },
+          { letter: `B`, text: `Un alcohol.` },
+          { letter: `C`, text: `Un aldehído.` },
+          { letter: `D`, text: `Un ácido carboxílico.` },
+          { letter: `E`, text: `Un éster.` }
+        ],
+        correct: `C`,
+        explanation: `Los aldehídos poseen el grupo carbonilo (-C=O) en el extremo terminal de la cadena unido al menos a un átomo de hidrógeno (R-CHO).`
+      },
+      {
+        id: 4,
+        prompt: `De las propiedades y aplicaciones de los aldehídos, ¿cuál de las siguientes afirmaciones es falsa?`,
+        svgType: null,
+        options: [
+          { letter: `A`, text: `Moléculas que son altamente polares.` },
+          { letter: `B`, text: `Presenta un grupo carbonilo.` },
+          { letter: `C`, text: `Se utilizan como preservante de muestras biológicas.` },
+          { letter: `D`, text: `Puntos de ebullición mayores a los alcoholes de masa molar semejante.` }
+        ],
+        correct: `D`,
+        explanation: `Los aldehídos no forman puentes de hidrógeno entre sí, por lo que sus puntos de ebullición son inferiores a los alcoholes de igual masa molar.`
+      },
+      {
+        id: 5,
+        prompt: `¿Cuál es el nombre que recibe la estructura de la imagen?`,
+        svgType: `q5_ketone`,
+        options: [
+          { letter: `A`, text: `6-metil-2-heptanona` },
+          { letter: `B`, text: `2-metil-6-heptanona` },
+          { letter: `C`, text: `6-metil-heptanona` },
+          { letter: `D`, text: `2,6-dimetilhexanona` }
+        ],
+        correct: `A`,
+        explanation: `La cadena principal tiene 7 carbonos (heptanona), se numera desde el extremo más cercano al carbonilo (C-2) y el radical metilo queda en el carbono 6: 6-metil-2-heptanona.`
+      },
+      {
+        id: 6,
+        prompt: `¿Cuál es el nombre que recibe la estructura de la imagen?`,
+        svgType: `q6_bromoketone`,
+        options: [
+          { letter: `A`, text: `3-bromo-3-metil-2-butanona` },
+          { letter: `B`, text: `2-bromo-propanal` },
+          { letter: `C`, text: `3-bromo-2-propanona` },
+          { letter: `D`, text: `2-bromo-butanal` }
+        ],
+        correct: `A`,
+        explanation: `Cadena principal de 4 carbonos (butanona), carbonilo en C-2, sustituyentes bromo y metilo en C-3 ordenados alfabéticamente: 3-bromo-3-metil-2-butanona.`
+      },
+      {
+        id: 7,
+        prompt: `¿Cuál es la fórmula molecular del 2-oxobutanal?`,
+        svgType: null,
+        options: [
+          { letter: `A`, text: `C₄H₆O₂` },
+          { letter: `B`, text: `C₄H₈O` },
+          { letter: `C`, text: `C₄H₈O₂` },
+          { letter: `D`, text: `C₄CHO` }
+        ],
+        correct: `A`,
+        explanation: `El 2-oxobutanal (CH₃-CH₂-CO-CHO) posee 4 carbonos, 6 hidrógenos y 2 oxígenos: C₄H₆O₂.`
+      },
+      {
+        id: 8,
+        prompt: `De las propiedades y aplicaciones de los ácidos carboxílicos, ¿cuál de las siguientes afirmaciones es correcta?`,
+        svgType: null,
+        options: [
+          { letter: `A`, text: `Compuestos orgánicos apolares.` },
+          { letter: `B`, text: `Forman puentes de hidrógeno con el agua.` },
+          { letter: `C`, text: `Tienen puntos de fusión y ebullición inferiores a alcoholes de parecida masa molecular.` },
+          { letter: `D`, text: `Les proporcionan sabor y aromas a muchas frutas.` }
+        ],
+        correct: `B`,
+        explanation: `Los ácidos carboxílicos son fuertemente polares y forman puentes de hidrógeno con el agua (y dímeros entre sí).`
+      },
+      {
+        id: 9,
+        prompt: `¿Cuál de las siguientes fórmulas condensadas corresponde al butanoato de metilo?`,
+        svgType: null,
+        options: [
+          { letter: `A`, text: `CH₃ − CH₂ − CH₂ − COO − CH₃` },
+          { letter: `B`, text: `CH₃ − COO − CH₂ − CH₃` },
+          { letter: `C`, text: `CH₃ − CH₂ − CHO − CH₃` },
+          { letter: `D`, text: `CH₃ − CH₂ − CH₂ − CO − CH₃` }
+        ],
+        correct: `A`,
+        explanation: `El butanoato de metilo proviene de una cadena acilo de 4 carbonos (CH₃-CH₂-CH₂-COO-) unida al grupo metilo (-CH₃).`
+      },
+      {
+        id: 10,
+        prompt: `¿Cuál de las siguientes fórmulas moleculares corresponde a un ácido carboxílico de 4 carbonos unidos en cadenas carbonatadas con enlaces simples y sin ramificaciones?`,
+        svgType: null,
+        options: [
+          { letter: `A`, text: `C₄H₈O₂` },
+          { letter: `B`, text: `C₄H₈O` },
+          { letter: `C`, text: `C₄H₇O` },
+          { letter: `D`, text: `C₄HO₂` }
+        ],
+        correct: `A`,
+        explanation: `El ácido butanoico (CH₃-CH₂-CH₂-COOH) contiene 4 carbonos, 8 hidrógenos y 2 oxígenos: C₄H₈O₂.`
+      }
+    ];
+
+    const DEV_ITEMS = [
+      {
+        id: `iv1`,
+        kind: `name`,
+        number: `IV.1`,
+        prompt: `Escriba el nombre IUPAC de la siguiente estructura:`,
+        svgType: `iv1_3metilbutanal`,
+        acceptedNames: [`3metilbutanal`, `3metilbutan1al`],
+        canonicalAnswer: `3-metilbutanal`,
+        explanation: `Aldehído de 4 carbonos (C-1 en -CHO) con un metilo en el carbono 3.`
+      },
+      {
+        id: `iv2`,
+        kind: `name`,
+        number: `IV.2`,
+        prompt: `Escriba el nombre IUPAC de la siguiente estructura:`,
+        svgType: `iv2_pentan3ona`,
+        acceptedNames: [`pentan3ona`, `3pentanona`],
+        canonicalAnswer: `Pentan-3-ona (o 3-pentanona)`,
+        explanation: `Cetona simétrica de 5 carbonos con el grupo carbonilo en el carbono 3.`
+      },
+      {
+        id: `iv3`,
+        kind: `name`,
+        number: `IV.3`,
+        prompt: `Escriba el nombre IUPAC de la siguiente estructura:`,
+        svgType: `iv3_etanoatodeetilo`,
+        acceptedNames: [`etanoatodeetilo`, `acetatodeetilo`],
+        canonicalAnswer: `Etanoato de etilo`,
+        explanation: `Éster con 2 carbonos en la parte ácida (etanoato) y 2 carbonos en el sustituyente alquilo (etilo).`
+      },
+      {
+        id: `iv4`,
+        kind: `name`,
+        number: `IV.4`,
+        prompt: `Escriba el nombre IUPAC de la siguiente estructura:`,
+        svgType: `iv4_4oxopentanal`,
+        acceptedNames: [`4oxopentanal`, `4oxopentan1al`],
+        canonicalAnswer: `4-oxopentanal`,
+        explanation: `El aldehído (-CHO) tiene mayor prioridad que la cetona; es C-1 y el carbonilo en C-4 usa el prefijo oxo-.`
+      },
+      {
+        id: `iv5`,
+        kind: `formula`,
+        number: `IV.5`,
+        givenName: `3-metil-hexanal`,
+        prompt: `Construye la fórmula semidesarrollada para: 3-metil-hexanal`,
+        acceptedFormulas: [
+          `CH3CH2CH2CH(CH3)CH2CHO`,
+          `OHCCH2CH(CH3)CH2CH2CH3`,
+          `CH3(CH2)2CH(CH3)CH2CHO`,
+          `OHCCH2CH(CH3)(CH2)2CH3`
+        ],
+        canonicalAnswer: `CH₃-CH₂-CH₂-CH(CH₃)-CH₂-CHO`,
+        explanation: `Cadena de 6 carbonos terminada en -CHO (C-1) con un metilo en el C-3.`
+      },
+      {
+        id: `iv6`,
+        kind: `formula`,
+        number: `IV.6`,
+        givenName: `Butanodiona`,
+        prompt: `Construye la fórmula semidesarrollada para: Butanodiona`,
+        acceptedFormulas: [
+          `CH3COCOCH3`
+        ],
+        canonicalAnswer: `CH₃-CO-CO-CH₃`,
+        explanation: `Cadena de 4 carbonos con dos grupos cetona (-CO-) en las posiciones 2 y 3.`
+      },
+      {
+        id: `iv7`,
+        kind: `formula`,
+        number: `IV.7`,
+        givenName: `Butanoato de metilo`,
+        prompt: `Construye la fórmula semidesarrollada para: Butanoato de metilo`,
+        acceptedFormulas: [
+          `CH3CH2CH2COOCH3`,
+          `CH3(CH2)2COOCH3`,
+          `CH3OOCCH2CH2CH3`,
+          `CH3OCOCH2CH2CH3`
+        ],
+        canonicalAnswer: `CH₃-CH₂-CH₂-COO-CH₃`,
+        explanation: `Éster formado por cadena butanoato (4 carbonos incluyendo -COO-) y radical metilo (-CH₃).`
+      },
+      {
+        id: `iv8`,
+        kind: `formula`,
+        number: `IV.8`,
+        givenName: `Ácido 3-metilbutanoico`,
+        prompt: `Construye la fórmula semidesarrollada para: Ácido 3-metilbutanoico`,
+        acceptedFormulas: [
+          `CH3CH(CH3)CH2COOH`,
+          `HOOCCH2CH(CH3)CH3`,
+          `(CH3)2CHCH2COOH`,
+          `HOOCCH2CH(CH3)2`
+        ],
+        canonicalAnswer: `CH₃-CH(CH₃)-CH₂-COOH`,
+        explanation: `Ácido carboxílico de 4 carbonos (-COOH es C-1) con un grupo metilo en el carbono 3.`
+      }
+    ];
+
+    // ==================== ESTADO GLOBAL ====================
+    let examState = {
+      phase: `login`, // 'login' | 'active' | 'finished'
+      studentName: ``,
+      studentCourse: ``,
+      remainingSeconds: TOTAL_TIME_SECONDS,
+      infractions: 0,
+      finishReason: ``, // 'manual' | 'timeout' | 'infraction'
+      item1: {
+        1: { circled: false, name: `` },
+        2: { circled: false, name: `` },
+        3: { circled: false, name: `` },
+        4: { circled: false, name: `` },
+        5: { circled: false, name: `` },
+        6: { circled: false, name: `` }
+      },
+      item2: {}, // { 1: 'E', ... }
+      item3: ``,
+      item4: {}, // { iv1: '', ... }
+      results: null
+    };
+
+    let timerInterval = null;
+    let lastInfractionTime = 0;
+    let modalMode = null; // 'warning' | 'sanction' | null
+    let submitArmed = false;
+
+    // ==================== UTILIDADES DE PERSISTENCIA ====================
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(examState);
+        }
+      } catch (err) {
+        // Silencioso en caso de previsualización fuera del host
+      }
+    }
+
+    async function loadInitialState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object` && saved.phase) {
+            examState = saved;
+          }
+        }
+      } catch (err) {
+        // Estado inicial limpio
+      }
+    }
+
+    // ==================== GENERADORES DE ESTRUCTURAS SVG ====================
+    function buildStructureSvg(type) {
+      if (type === `q2_alcohol`) {
+        return `
+          <svg class="structure-svg-sm" viewBox="0 0 420 140" width="420" height="140" role="img" aria-label="Estructura química con grupo hidroxilo OH unido a cadena de 4 carbonos">
+            <line class="chem-bond" x1="78" y1="55" x2="152" y2="55" />
+            <line class="chem-bond" x1="184" y1="55" x2="248" y2="55" />
+            <line class="chem-bond" x1="288" y1="55" x2="348" y2="55" />
+            <line class="chem-bond" x1="168" y1="70" x2="168" y2="104" />
+            <text class="chem-atom" x="54" y="55">CH<tspan class="chem-sub" dy="4">3</tspan></text>
+            <text class="chem-atom" x="168" y="55">CH</text>
+            <text class="chem-atom chem-atom-accent" x="168" y="120">OH</text>
+            <text class="chem-atom" x="268" y="55">CH<tspan class="chem-sub" dy="4">2</tspan></text>
+            <text class="chem-atom" x="370" y="55">CH<tspan class="chem-sub" dy="4">3</tspan></text>
+          </svg>
+        `;
+      }
+      if (type === `q5_ketone`) {
+        return `
+          <svg class="structure-svg-sm" viewBox="0 0 620 160" width="620" height="160" role="img" aria-label="Estructura química de una cetona de siete carbonos con un grupo metilo en el carbono 6">
+            <line class="chem-bond" x1="72" y1="74" x2="128" y2="74" />
+            <line class="chem-bond" x1="154" y1="74" x2="206" y2="74" />
+            <line class="chem-bond" x1="246" y1="74" x2="294" y2="74" />
+            <line class="chem-bond" x1="334" y1="74" x2="382" y2="74" />
+            <line class="chem-bond" x1="422" y1="74" x2="474" y2="74" />
+            <line class="chem-bond" x1="504" y1="74" x2="552" y2="74" />
+            <line class="chem-bond" x1="137" y1="60" x2="137" y2="30" />
+            <line class="chem-bond" x1="145" y1="60" x2="145" y2="30" />
+            <line class="chem-bond" x1="489" y1="90" x2="489" y2="124" />
+            <text class="chem-atom" x="48" y="74">CH<tspan class="chem-sub" dy="4">3</tspan></text>
+            <text class="chem-atom" x="141" y="74">C</text>
+            <text class="chem-atom chem-atom-accent" x="141" y="18">O</text>
+            <text class="chem-atom" x="226" y="74">CH<tspan class="chem-sub" dy="4">2</tspan></text>
+            <text class="chem-atom" x="314" y="74">CH<tspan class="chem-sub" dy="4">2</tspan></text>
+            <text class="chem-atom" x="402" y="74">CH<tspan class="chem-sub" dy="4">2</tspan></text>
+            <text class="chem-atom" x="489" y="74">CH</text>
+            <text class="chem-atom chem-atom-green" x="489" y="140">CH<tspan class="chem-sub" dy="4">3</tspan></text>
+            <text class="chem-atom" x="574" y="74">CH<tspan class="chem-sub" dy="4">3</tspan></text>
+          </svg>
+        `;
+      }
+      if (type === `q6_bromoketone`) {
+        return `
+          <svg class="structure-svg-sm" viewBox="0 0 420 170" width="420" height="170" role="img" aria-label="Estructura química de cetona de cuatro carbonos con bromo y metilo en el carbono 3">
+            <line class="chem-bond" x1="78" y1="86" x2="136" y2="86" />
+            <line class="chem-bond" x1="164" y1="86" x2="236" y2="86" />
+            <line class="chem-bond" x1="264" y1="86" x2="322" y2="86" />
+            <line class="chem-bond" x1="146" y1="70" x2="146" y2="36" />
+            <line class="chem-bond" x1="154" y1="70" x2="154" y2="36" />
+            <line class="chem-bond" x1="250" y1="70" x2="250" y2="36" />
+            <line class="chem-bond" x1="250" y1="102" x2="250" y2="136" />
+            <text class="chem-atom" x="54" y="86">CH<tspan class="chem-sub" dy="4">3</tspan></text>
+            <text class="chem-atom" x="150" y="86">C</text>
+            <text class="chem-atom chem-atom-accent" x="150" y="22">O</text>
+            <text class="chem-atom" x="250" y="86">C</text>
+            <text class="chem-atom chem-atom-green" x="250" y="22">Br</text>
+            <text class="chem-atom chem-atom-green" x="250" y="152">CH<tspan class="chem-sub" dy="4">3</tspan></text>
+            <text class="chem-atom" x="346" y="86">CH<tspan class="chem-sub" dy="4">3</tspan></text>
+          </svg>
+        `;
+      }
+      if (type === `iv1_3metilbutanal`) {
+        return `
+          <svg class="structure-svg-sm" viewBox="0 0 430 150" width="430" height="150" role="img" aria-label="Estructura de aldehído ramificado de cuatro carbonos">
+            <line class="chem-bond" x1="76" y1="60" x2="136" y2="60" />
+            <line class="chem-bond" x1="168" y1="60" x2="226" y2="60" />
+            <line class="chem-bond" x1="266" y1="60" x2="324" y2="60" />
+            <line class="chem-bond" x1="152" y1="76" x2="152" y2="112" />
+            <line class="chem-bond" x1="334" y1="45" x2="334" y2="20" />
+            <line class="chem-bond" x1="342" y1="45" x2="342" y2="20" />
+            <line class="chem-bond" x1="354" y1="60" x2="386" y2="60" />
+            <text class="chem-atom" x="52" y="60">CH<tspan class="chem-sub" dy="4">3</tspan></text>
+            <text class="chem-atom" x="152" y="60">CH</text>
+            <text class="chem-atom chem-atom-green" x="152" y="128">CH<tspan class="chem-sub" dy="4">3</tspan></text>
+            <text class="chem-atom" x="246" y="60">CH<tspan class="chem-sub" dy="4">2</tspan></text>
+            <text class="chem-atom" x="338" y="60">C</text>
+            <text class="chem-atom chem-atom-accent" x="338" y="12">O</text>
+            <text class="chem-atom chem-atom-accent" x="398" y="60">H</text>
+          </svg>
+        `;
+      }
+      if (type === `iv2_pentan3ona`) {
+        return `
+          <svg class="structure-svg-sm" viewBox="0 0 440 130" width="440" height="130" role="img" aria-label="Estructura de cetona simétrica de cinco carbonos">
+            <line class="chem-bond" x1="68" y1="84" x2="118" y2="84" />
+            <line class="chem-bond" x1="158" y1="84" x2="208" y2="84" />
+            <line class="chem-bond" x1="234" y1="84" x2="284" y2="84" />
+            <line class="chem-bond" x1="324" y1="84" x2="374" y2="84" />
+            <line class="chem-bond" x1="217" y1="68" x2="217" y2="34" />
+            <line class="chem-bond" x1="225" y1="68" x2="225" y2="34" />
+            <text class="chem-atom" x="44" y="84">CH<tspan class="chem-sub" dy="4">3</tspan></text>
+            <text class="chem-atom" x="138" y="84">CH<tspan class="chem-sub" dy="4">2</tspan></text>
+            <text class="chem-atom" x="221" y="84">C</text>
+            <text class="chem-atom chem-atom-accent" x="221" y="20">O</text>
+            <text class="chem-atom" x="304" y="84">CH<tspan class="chem-sub" dy="4">2</tspan></text>
+            <text class="chem-atom" x="396" y="84">CH<tspan class="chem-sub" dy="4">3</tspan></text>
+          </svg>
+        `;
+      }
+      if (type === `iv3_etanoatodeetilo`) {
+        return `
+          <svg class="structure-svg-sm" viewBox="0 0 440 130" width="440" height="130" role="img" aria-label="Estructura de éster con grupo acetilo y cadena etilo">
+            <line class="chem-bond" x1="72" y1="84" x2="130" y2="84" />
+            <line class="chem-bond" x1="156" y1="84" x2="212" y2="84" />
+            <line class="chem-bond" x1="240" y1="84" x2="292" y2="84" />
+            <line class="chem-bond" x1="332" y1="84" x2="380" y2="84" />
+            <line class="chem-bond" x1="139" y1="68" x2="139" y2="34" />
+            <line class="chem-bond" x1="147" y1="68" x2="147" y2="34" />
+            <text class="chem-atom" x="48" y="84">CH<tspan class="chem-sub" dy="4">3</tspan></text>
+            <text class="chem-atom" x="143" y="84">C</text>
+            <text class="chem-atom chem-atom-accent" x="143" y="20">O</text>
+            <text class="chem-atom chem-atom-accent" x="226" y="84">O</text>
+            <text class="chem-atom" x="312" y="84">CH<tspan class="chem-sub" dy="4">2</tspan></text>
+            <text class="chem-atom" x="402" y="84">CH<tspan class="chem-sub" dy="4">3</tspan></text>
+          </svg>
+        `;
+      }
+      if (type === `iv4_4oxopentanal`) {
+        return `
+          <svg class="structure-svg-sm" viewBox="0 0 480 130" width="480" height="130" role="img" aria-label="Estructura polifuncional con un grupo aldehído en un extremo y un grupo cetona en carbono 4">
+            <line class="chem-bond" x1="68" y1="84" x2="118" y2="84" />
+            <line class="chem-bond" x1="144" y1="84" x2="192" y2="84" />
+            <line class="chem-bond" x1="232" y1="84" x2="282" y2="84" />
+            <line class="chem-bond" x1="322" y1="84" x2="374" y2="84" />
+            <line class="chem-bond" x1="400" y1="84" x2="436" y2="84" />
+            <line class="chem-bond" x1="127" y1="68" x2="127" y2="34" />
+            <line class="chem-bond" x1="135" y1="68" x2="135" y2="34" />
+            <line class="chem-bond" x1="383" y1="68" x2="383" y2="34" />
+            <line class="chem-bond" x1="391" y1="68" x2="391" y2="34" />
+            <text class="chem-atom" x="44" y="84">CH<tspan class="chem-sub" dy="4">3</tspan></text>
+            <text class="chem-atom" x="131" y="84">C</text>
+            <text class="chem-atom chem-atom-green" x="131" y="20">O</text>
+            <text class="chem-atom" x="212" y="84">CH<tspan class="chem-sub" dy="4">2</tspan></text>
+            <text class="chem-atom" x="302" y="84">CH<tspan class="chem-sub" dy="4">2</tspan></text>
+            <text class="chem-atom" x="387" y="84">C</text>
+            <text class="chem-atom chem-atom-accent" x="387" y="20">O</text>
+            <text class="chem-atom chem-atom-accent" x="450" y="84">H</text>
+          </svg>
+        `;
+      }
+      return ``;
+    }
+
+    // ==================== RENDERIZADO DE PREGUNTAS ====================
+    function renderItem1() {
+      const container = document.getElementById(`fg-cards-container`);
+      if (!container) return;
+
+      container.innerHTML = ITEM1_GROUPS.map(g => {
+        const st = examState.item1[g.id] || { circled: false, name: `` };
+        const badgeClass = st.circled ? `pill-green` : `pill-pink`;
+        const badgeText = st.circled ? `Encerrado` : `Sin encerrar`;
+        const optsHtml = FG_OPTIONS.map(opt =>
+          `<option value="${opt}" ${st.name === opt ? `selected` : ``}>${opt}</option>`
+        ).join(``);
+
+        return `
+          <div class="fg-card" id="fg-card-${g.id}">
+            <div class="fg-card-top">
+              <span class="subhead">Grupo ${g.id}</span>
+              <span id="fg-status-${g.id}" class="pill-badge ${badgeClass}">${badgeText}</span>
+            </div>
+            <button type="button" class="btn btn-soft-yellow" onclick="toggleCircle(${g.id})">
+              ${st.circled ? `Quitar círculo en diagrama` : `Encerrar Grupo ${g.id} en círculo`}
+            </button>
+            <div class="field-group">
+              <label for="fg-select-${g.id}" class="field-label">Nombre de la función orgánica (${g.label})</label>
+              <select id="fg-select-${g.id}" class="select-input" onchange="handleFgNameChange(${g.id}, this.value)">
+                <option value="">-- Seleccionar grupo funcional --</option>
+                ${optsHtml}
+              </select>
+            </div>
+          </div>
+        `;
+      }).join(``);
+
+      syncItem1SvgVisuals();
+    }
+
+    function syncItem1SvgVisuals() {
+      ITEM1_GROUPS.forEach(g => {
+        const st = examState.item1[g.id] || { circled: false, name: `` };
+        const spot = document.getElementById(`fg-spot-${g.id}`);
+        if (spot) {
+          spot.setAttribute(`data-circled`, st.circled ? `true` : `false`);
+          spot.setAttribute(`aria-pressed`, st.circled ? `true` : `false`);
+        }
+      });
+    }
+
+    function renderItem2() {
+      const container = document.getElementById(`mc-questions-container`);
+      if (!container) return;
+
+      container.innerHTML = MC_QUESTIONS.map(q => {
+        const chosen = examState.item2[q.id] || ``;
+        const svgBlock = q.svgType ? `<div class="structure-box">${buildStructureSvg(q.svgType)}</div>` : ``;
+        const optsHtml = q.options.map(opt => {
+          const isSelected = chosen === opt.letter;
+          return `
+            <button
+              type="button"
+              class="option-btn"
+              role="radio"
+              aria-checked="${isSelected ? `true` : `false`}"
+              onclick="selectMcOption(${q.id}, '${opt.letter}')"
+            >
+              <span class="option-letter">${opt.letter}</span>
+              <span>${opt.text}</span>
+            </button>
+          `;
+        }).join(``);
+
+        return `
+          <article class="question-card" id="mc-card-${q.id}">
+            <div class="question-header">
+              <p class="question-text">${q.id}. ${q.prompt}</p>
+              <span class="pill-badge pill-pink" style="flex-shrink:0;">1 pt</span>
+            </div>
+            ${svgBlock}
+            <div class="options-list" role="radiogroup" aria-label="Alternativas pregunta ${q.id}">
+              ${optsHtml}
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function renderItem3() {
+      const input = document.getElementById(`challenge-answer`);
+      if (input) {
+        input.value = examState.item3 || ``;
+      }
+    }
+
+    function renderItem4() {
+      const container = document.getElementById(`dev-questions-container`);
+      if (!container) return;
+
+      const fragments = [`CH3`, `CH2`, `CH`, `C`, `(CH3)`, `CO`, `CHO`, `COO`, `COOH`, `-`];
+
+      container.innerHTML = DEV_ITEMS.map(item => {
+        const val = examState.item4[item.id] || ``;
+        if (item.kind === `name`) {
+          return `
+            <article class="dev-card">
+              <div class="question-header">
+                <span class="pill-badge pill-green">${item.number} · Nombrar</span>
+                <span class="pill-badge pill-yellow">2 pts</span>
+              </div>
+              <p class="question-text">${item.prompt}</p>
+              <div class="structure-box">${buildStructureSvg(item.svgType)}</div>
+              <div class="field-group">
+                <label for="dev-input-${item.id}" class="field-label">Nombre IUPAC</label>
+                <input
+                  type="text"
+                  id="dev-input-${item.id}"
+                  class="text-input"
+                  value="${escapeHtmlAttr(val)}"
+                  placeholder="Escribe el nombre IUPAC…"
+                  oninput="handleDevInput('${item.id}', this.value)"
+                >
+              </div>
+            </article>
+          `;
+        } else {
+          const fragButtons = fragments.map(f =>
+            `<button type="button" class="frag-btn" onclick="insertFormulaFragment('${item.id}', '${f}')">${formatSubscripts(f)}</button>`
+          ).join(``);
+          const preview = buildFormulaPreviewText(val);
+
+          return `
+            <article class="dev-card">
+              <div class="question-header">
+                <span class="pill-badge pill-pink">${item.number} · Construir fórmula</span>
+                <span class="pill-badge pill-yellow">2 pts</span>
+              </div>
+              <p class="question-text">${item.prompt}</p>
+              <div class="fragment-bar" aria-label="Botones de fragmentos químicos">
+                ${fragButtons}
+              </div>
+              <div class="field-group">
+                <label for="dev-input-${item.id}" class="field-label">Fórmula semidesarrollada</label>
+                <input
+                  type="text"
+                  id="dev-input-${item.id}"
+                  class="text-input mono"
+                  value="${escapeHtmlAttr(val)}"
+                  placeholder="Ej.: CH3-CH2-..."
+                  oninput="handleDevInput('${item.id}', this.value)"
+                >
+              </div>
+              <div class="formula-preview">
+                <span id="preview-${item.id}">${preview}</span>
+              </div>
+            </article>
+          `;
+        }
+      }).join(``);
+    }
+
+    function escapeHtmlAttr(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`);
+    }
+
+    function formatSubscripts(str) {
+      return String(str || ``)
+        .replace(/0/g, `₀`).replace(/1/g, `₁`).replace(/2/g, `₂`)
+        .replace(/3/g, `₃`).replace(/4/g, `₄`).replace(/5/g, `₅`)
+        .replace(/6/g, `₆`).replace(/7/g, `₇`).replace(/8/g, `₈`).replace(/9/g, `₉`);
+    }
+
+    function buildFormulaPreviewText(raw) {
+      const cleaned = (raw || ``).trim();
+      if (!cleaned) return `Vista previa: escribe o usa los bloques químicos.`;
+      const pretty = cleaned
+        .replace(/([A-Za-z\)])(\d+)/g, (_, a, d) => a + formatSubscripts(d))
+        .replace(/-/g, `−`);
+      const atoms = countAtomsInFormula(cleaned);
+      return `Vista previa: ${pretty} · Detectado: C${atoms.C} H${atoms.H} O${atoms.O}`;
+    }
+
+    function countAtomsInFormula(raw) {
+      const norm = toPlainDigits(raw).replace(/[^A-Za-z0-9()=]/g, ``);
+      // Multiplicador simple para (CH3) o (CH2)2
+      let expanded = norm.replace(/\(([^)]+)\)(\d*)/g, (_, inner, mult) => {
+        const count = mult ? parseInt(mult, 10) : 1;
+        return inner.repeat(Math.min(count, 10));
+      });
+      let C = 0, H = 0, O = 0;
+      const regex = /(C|H|O)(\d*)/g;
+      let match;
+      while ((match = regex.exec(expanded)) !== null) {
+        const elem = match[1];
+        const qty = match[2] ? parseInt(match[2], 10) : 1;
+        if (elem === `C`) C += qty;
+        if (elem === `H`) H += qty;
+        if (elem === `O`) O += qty;
+      }
+      return { C, H, O };
+    }
+
+    // ==================== INTERACCIÓN DE PREGUNTAS ====================
+    function toggleCircle(groupId) {
+      if (examState.phase !== `active`) return;
+      const curr = examState.item1[groupId] || { circled: false, name: `` };
+      curr.circled = !curr.circled;
+      examState.item1[groupId] = curr;
+      renderItem1();
+      updateProgressPill();
+      saveState();
+    }
+
+    function handleFgNameChange(groupId, value) {
+      if (examState.phase !== `active`) return;
+      const curr = examState.item1[groupId] || { circled: false, name: `` };
+      curr.name = value;
+      examState.item1[groupId] = curr;
+      updateProgressPill();
+      saveState();
+    }
+
+    function selectMcOption(qId, letter) {
+      if (examState.phase !== `active`) return;
+      examState.item2[qId] = letter;
+      renderItem2();
+      updateProgressPill();
+      saveState();
+    }
+
+    function handleChallengeInput(value) {
+      if (examState.phase !== `active`) return;
+      examState.item3 = value;
+      updateProgressPill();
+      saveState();
+    }
+
+    function handleDevInput(itemId, value) {
+      if (examState.phase !== `active`) return;
+      examState.item4[itemId] = value;
+      const prevEl = document.getElementById(`preview-${itemId}`);
+      if (prevEl) {
+        prevEl.textContent = buildFormulaPreviewText(value);
+      }
+      updateProgressPill();
+      saveState();
+    }
+
+    function insertFormulaFragment(itemId, frag) {
+      if (examState.phase !== `active`) return;
+      const input = document.getElementById(`dev-input-${itemId}`);
+      if (!input) return;
+      const curr = input.value || ``;
+      let next = curr;
+      if (frag === `-`) {
+        next = curr.endsWith(`-`) ? curr : `${curr}-`;
+      } else if (!curr || curr.endsWith(`-`)) {
+        next = `${curr}${frag}`;
+      } else {
+        next = `${curr}-${frag}`;
+      }
+      input.value = next;
+      handleDevInput(itemId, next);
+      input.focus();
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function countAnsweredItems() {
+      let count = 0;
+      ITEM1_GROUPS.forEach(g => {
+        const st = examState.item1[g.id];
+        if (st && st.circled && st.name) count += 1;
+      });
+      MC_QUESTIONS.forEach(q => {
+        if (examState.item2[q.id]) count += 1;
+      });
+      if ((examState.item3 || ``).trim().length > 0) count += 1;
+      DEV_ITEMS.forEach(item => {
+        if ((examState.item4[item.id] || ``).trim().length > 0) count += 1;
+      });
+      return count;
+    }
+
+    function updateProgressPill() {
+      const answered = countAnsweredItems();
+      const pill = document.getElementById(`progress-pill`);
+      if (pill) {
+        pill.textContent = `${answered} / 25 respondidas`;
+      }
+      const summary = document.getElementById(`submit-summary-text`);
+      if (summary) {
+        summary.textContent = answered === 25
+          ? `¡Has completado los 25 ítems! Puedes enviar tu evaluación.`
+          : `Has respondido ${answered} de 25 ítems. Revisa tus respuestas antes de finalizar.`;
+      }
+    }
+
+    // ==================== INICIO DE SESIÓN Y CRONÓMETRO ====================
+    function handleLoginSubmit(event) {
+      if (event) event.preventDefault();
+      const nameInput = document.getElementById(`student-name`);
+      const courseSelect = document.getElementById(`student-course`);
+      const errorEl = document.getElementById(`login-error`);
+
+      if (!nameInput || !courseSelect || !errorEl) return false;
+
+      const nameVal = nameInput.value.trim();
+      const courseVal = courseSelect.value;
+
+      nameInput.classList.remove(`input-error`);
+      courseSelect.classList.remove(`input-error`);
+      errorEl.classList.add(`hidden`);
+
+      if (nameVal.length < 3) {
+        nameInput.classList.add(`input-error`);
+        errorEl.textContent = `Ingresa tu nombre completo (mínimo 3 caracteres) para comenzar.`;
+        errorEl.classList.remove(`hidden`);
+        nameInput.focus();
+        return false;
+      }
+      if (!courseVal) {
+        courseSelect.classList.add(`input-error`);
+        errorEl.textContent = `Selecciona tu curso en el menú desplegable (II° Medio A, B o C).`;
+        errorEl.classList.remove(`hidden`);
+        courseSelect.focus();
+        return false;
+      }
+
+      examState.studentName = nameVal;
+      examState.studentCourse = courseVal;
+      examState.phase = `active`;
+      examState.remainingSeconds = TOTAL_TIME_SECONDS;
+      examState.infractions = 0;
+      examState.finishReason = ``;
+      examState.results = null;
+
+      saveState();
+      enterActiveExamView();
+      return false;
+    }
+
+    function enterActiveExamView() {
+      const loginScreen = document.getElementById(`login-screen`);
+      const examScreen = document.getElementById(`exam-screen`);
+      const resultsScreen = document.getElementById(`results-screen`);
+      if (loginScreen) loginScreen.classList.add(`hidden`);
+      if (resultsScreen) resultsScreen.classList.add(`hidden`);
+      if (examScreen) examScreen.classList.remove(`hidden`);
+
+      const studentDisplay = document.getElementById(`active-student-display`);
+      if (studentDisplay) {
+        studentDisplay.textContent = `${examState.studentName} · ${examState.studentCourse}`;
+      }
+
+      updateSupervisionPill();
+      renderItem1();
+      renderItem2();
+      renderItem3();
+      renderItem4();
+      updateProgressPill();
+      updateTimerDisplay();
+      startTimer();
+    }
+
+    function startTimer() {
+      stopTimer();
+      timerInterval = setInterval(() => {
+        if (examState.phase !== `active`) {
+          stopTimer();
+          return;
+        }
+        examState.remainingSeconds = Math.max(0, examState.remainingSeconds - 1);
+        updateTimerDisplay();
+        if (examState.remainingSeconds % 5 === 0) {
+          saveState();
+        }
+        if (examState.remainingSeconds <= 0) {
+          stopTimer();
+          finishExam(`timeout`);
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function updateTimerDisplay() {
+      const display = document.getElementById(`timer-display`);
+      const pill = document.getElementById(`timer-pill`);
+      const secs = Math.max(0, examState.remainingSeconds);
+      const mins = Math.floor(secs / 60);
+      const rem = secs % 60;
+      const formatted = `${String(mins).padStart(2, `0`)}:${String(rem).padStart(2, `0`)}`;
+      if (display) display.textContent = formatted;
+      if (pill) {
+        if (secs <= 180) {
+          pill.setAttribute(`data-urgency`, `critical`);
+        } else if (secs <= 600) {
+          pill.setAttribute(`data-urgency`, `warn`);
+        } else {
+          pill.setAttribute(`data-urgency`, `normal`);
+        }
+      }
+    }
+
+    function updateSupervisionPill() {
+      const pill = document.getElementById(`supervision-pill`);
+      if (!pill) return;
+      pill.textContent = `Supervisión: ${examState.infractions}/2 avisos`;
+      if (examState.infractions >= 2) {
+        pill.className = `pill-badge pill-error`;
+      } else if (examState.infractions === 1) {
+        pill.className = `pill-badge pill-pink`;
+      } else {
+        pill.className = `pill-badge pill-yellow`;
+      }
+    }
+
+    // ==================== SISTEMA ANTI-TRAMPA ====================
+    function handleProctorViolation() {
+      if (examState.phase !== `active`) return;
+      if (modalMode !== null) return;
+
+      const now = Date.now();
+      if (now - lastInfractionTime < 1500) return;
+      lastInfractionTime = now;
+
+      examState.infractions += 1;
+      updateSupervisionPill();
+      saveState();
+
+      if (examState.infractions === 1) {
+        openWarningModal();
+      } else if (examState.infractions >= 2) {
+        finishExam(`infraction`);
+        openSanctionModal();
+      }
+    }
+
+    function openWarningModal() {
+      modalMode = `warning`;
+      const modal = document.getElementById(`proctor-modal`);
+      const card = document.getElementById(`modal-card`);
+      const badge = document.getElementById(`modal-badge`);
+      const title = document.getElementById(`modal-title`);
+      const body = document.getElementById(`modal-body`);
+      const summary = document.getElementById(`modal-sanction-summary`);
+      const btn = document.getElementById(`modal-action-btn`);
+
+      if (card) card.setAttribute(`data-severity`, `warning`);
+      if (badge) {
+        badge.className = `pill-badge pill-yellow`;
+        badge.textContent = `Advertencia 1 de 2`;
+      }
+      if (title) title.textContent = `Se detectó un cambio de pestaña o pérdida de foco`;
+      if (body) {
+        body.textContent = `El sistema de supervisión registró que saliste de la ventana de evaluación. Este es tu único aviso reglamentario. Al producirse un segundo intento de infracción, la evaluación se cerrará automáticamente y se enviará con las respuestas guardadas hasta ese momento.`;
+      }
+      if (summary) summary.classList.add(`hidden`);
+      if (btn) btn.textContent = `Entendido, continuar evaluación`;
+      if (modal) modal.classList.remove(`hidden`);
+    }
+
+    function openSanctionModal() {
+      modalMode = `sanction`;
+      const modal = document.getElementById(`proctor-modal`);
+      const card = document.getElementById(`modal-card`);
+      const badge = document.getElementById(`modal-badge`);
+      const title = document.getElementById(`modal-title`);
+      const body = document.getElementById(`modal-body`);
+      const summary = document.getElementById(`modal-sanction-summary`);
+      const btn = document.getElementById(`modal-action-btn`);
+
+      const res = examState.results;
+      if (card) card.setAttribute(`data-severity`, `sanction`);
+      if (badge) {
+        badge.className = `pill-badge pill-error`;
+        badge.textContent = `Sanción Aplicada · 2° Infracción`;
+      }
+      if (title) title.textContent = `Evaluación cerrada automáticamente`;
+      if (body) {
+        body.textContent = `Se ha detectado un segundo intento de cambio de pestaña o pérdida de foco. Conforme al reglamento de supervisión, la evaluación fue cerrada automáticamente, tus respuestas guardadas hasta este instante fueron enviadas y ya se encuentra disponible tu calificación final.`;
+      }
+      if (summary && res) {
+        summary.innerHTML = `
+          <strong>${escapeHtmlAttr(examState.studentName)}</strong> (${escapeHtmlAttr(examState.studentCourse)})<br>
+          Puntaje obtenido: <strong>${formatScore(res.totalScore)} / ${MAX_SCORE} puntos</strong> · Calificación final: <strong>${formatGrade(res.grade)}</strong>
+        `;
+        summary.classList.remove(`hidden`);
+      }
+      if (btn) btn.textContent = `Ver calificación y corrección detallada`;
+      if (modal) modal.classList.remove(`hidden`);
+    }
+
+    function handleModalAction() {
+      const modal = document.getElementById(`proctor-modal`);
+      if (modal) modal.classList.add(`hidden`);
+      lastInfractionTime = Date.now();
+      modalMode = null;
+    }
+
+    document.addEventListener(`visibilitychange`, () => {
+      if (document.hidden) {
+        handleProctorViolation();
+      }
+    });
+
+    window.addEventListener(`blur`, () => {
+      setTimeout(() => {
+        if (examState.phase === `active` && (!document.hasFocus() || document.hidden)) {
+          handleProctorViolation();
+        }
+      }, 70);
+    });
+
+    // ==================== CORRECCIÓN Y ESCALA DE NOTAS ====================
+    function toPlainDigits(str) {
+      return String(str || ``)
+        .replace(/₀/g, `0`).replace(/₁/g, `1`).replace(/₂/g, `2`)
+        .replace(/₃/g, `3`).replace(/₄/g, `4`).replace(/₅/g, `5`)
+        .replace(/₆/g, `6`).replace(/₇/g, `7`).replace(/₈/g, `8`).replace(/₉/g, `9`);
+    }
+
+    function normalizeIupac(str) {
+      return toPlainDigits(str)
+        .toLowerCase()
+        .normalize(`NFD`)
+        .replace(/[\u0300-\u036f]/g, ``)
+        .replace(/[\s\-–—_.,]/g, ``);
+    }
+
+    function normalizeFormula(str) {
+      return toPlainDigits(str)
+        .toUpperCase()
+        .replace(/[\s\-–—·]/g, ``)
+        .replace(/C\(=O\)OH/g, `COOH`)
+        .replace(/HOC\(=O\)/g, `HOOC`)
+        .replace(/C\(=O\)O/g, `COO`)
+        .replace(/OC\(=O\)/g, `OOC`)
+        .replace(/C\(=O\)H/g, `CHO`)
+        .replace(/HC\(=O\)/g, `OHC`)
+        .replace(/O=CH/g, `OHC`)
+        .replace(/C\(=O\)/g, `CO`);
+    }
+
+    function gradeChallengeItem(raw) {
+      const norm = normalizeIupac(raw);
+      if (!norm) {
+        return { score: 0, status: `wrong`, feedback: `Sin respuesta.` };
+      }
+
+      let pts = 0;
+      const hasHexRoot = /hex/.test(norm);
+      const hasTwoUnsat = /(dieno|ino|ciclohex.*eno)/.test(norm);
+
+      // Verifica 3 radicales que sumen 6 carbonos (total 12 C)
+      const hasTrietil = /trietil/.test(norm);
+      const hasMetilEtilPropil = /etil/.test(norm) && /metil/.test(norm) && /propil/.test(norm);
+      const hasDimetilButil = /dimetil/.test(norm) && /(terbutil|tertbutil|tercbutil|isobutil|secbutil|butil)/.test(norm);
+      const hasThreeRadicals6C = hasTrietil || hasMetilEtilPropil || hasDimetilButil;
+
+      if (hasHexRoot) pts += 1;
+      if (hasTwoUnsat) pts += 1;
+      if (hasThreeRadicals6C) pts += 1;
+
+      const status = pts === 3 ? `correct` : (pts > 0 ? `partial` : `wrong`);
+      return {
+        score: pts,
+        status,
+        feedback: `Criterios cumplidos: cadena 6C (${hasHexRoot ? `sí` : `no`}), 2 insaturaciones (${hasTwoUnsat ? `sí` : `no`}), 3 radicales de 6C en total (${hasThreeRadicals6C ? `sí` : `no`}).`
+      };
+    }
+
+    function computeChileanGrade(score) {
+      const passingScore = MAX_SCORE * DEMAND_RATIO; // 21.0
+      let rawGrade;
+      if (score < passingScore) {
+        rawGrade = MIN_GRADE + (4.0 - MIN_GRADE) * (score / passingScore);
+      } else {
+        rawGrade = 4.0 + (MAX_GRADE - 4.0) * ((score - passingScore) / (MAX_SCORE - passingScore));
+      }
+      const clamped = Math.max(MIN_GRADE, Math.min(MAX_GRADE, rawGrade));
+      return Math.round(clamped * 10) / 10;
+    }
+
+    function formatGrade(grade) {
+      return Number(grade).toFixed(1).replace(`.`, `,`);
+    }
+
+    function formatScore(score) {
+      return Number.isInteger(score) ? String(score) : score.toFixed(1).replace(`.`, `,`);
+    }
+
+    function evaluateAllAnswers() {
+      const reviewRows = [];
+      let scoreItem1 = 0;
+      let scoreItem2 = 0;
+      let scoreItem3 = 0;
+      let scoreItem4 = 0;
+
+      // Ítem I (6 pts)
+      ITEM1_GROUPS.forEach(g => {
+        const st = examState.item1[g.id] || { circled: false, name: `` };
+        const nameMatch = st.name === g.correct;
+        let pts = 0;
+        if (st.circled && nameMatch) pts = 1;
+        else if (nameMatch || (st.circled && st.name)) pts = nameMatch ? 0.5 : 0;
+
+        scoreItem1 += pts;
+        const userText = `${st.circled ? `Encerrado` : `No encerrado`} · ${st.name || `Sin nombre`}`;
+        reviewRows.push({
+          title: `Ítem I · ${g.label} (${g.formula})`,
+          userAnswer: userText,
+          expectedAnswer: `Encerrado · ${g.correct}`,
+          points: pts,
+          maxPoints: 1,
+          status: pts === 1 ? `correct` : (pts > 0 ? `partial` : `wrong`),
+          note: pts === 1 ? `Correcto.` : `Debes encerrar el grupo en el diagrama y seleccionar "${g.correct}".`
+        });
+      });
+
+      // Ítem II (10 pts)
+      MC_QUESTIONS.forEach(q => {
+        const chosen = examState.item2[q.id] || ``;
+        const chosenObj = q.options.find(o => o.letter === chosen);
+        const correctObj = q.options.find(o => o.letter === q.correct);
+        const pts = chosen === q.correct ? 1 : 0;
+        scoreItem2 += pts;
+
+        reviewRows.push({
+          title: `Ítem II · Pregunta ${q.id}`,
+          userAnswer: chosenObj ? `${chosenObj.letter}) ${chosenObj.text}` : `Sin responder`,
+          expectedAnswer: `${correctObj.letter}) ${correctObj.text}`,
+          points: pts,
+          maxPoints: 1,
+          status: pts === 1 ? `correct` : `wrong`,
+          note: q.explanation
+        });
+      });
+
+      // Ítem III (3 pts)
+      const chRes = gradeChallengeItem(examState.item3);
+      scoreItem3 = chRes.score;
+      reviewRows.push({
+        title: `Ítem III · Desafío hidrocarburo C₁₂H₂₂`,
+        userAnswer: (examState.item3 || ``).trim() || `Sin responder`,
+        expectedAnswer: `Ej.: 3,3,4-trietil-1,5-hexadieno (o 3,4,4-trietil-1-hexino)`,
+        points: scoreItem3,
+        maxPoints: 3,
+        status: chRes.status,
+        note: chRes.feedback
+      });
+
+      // Ítem IV (16 pts)
+      DEV_ITEMS.forEach(item => {
+        const raw = (examState.item4[item.id] || ``).trim();
+        let pts = 0;
+        if (item.kind === `name`) {
+          const norm = normalizeIupac(raw);
+          if (item.acceptedNames.includes(norm)) {
+            pts = 2;
+          }
+        } else {
+          const normF = normalizeFormula(raw);
+          if (item.acceptedFormulas.includes(normF)) {
+            pts = 2;
+          }
+        }
+        scoreItem4 += pts;
+        reviewRows.push({
+          title: `Ítem IV · ${item.number}`,
+          userAnswer: raw || `Sin responder`,
+          expectedAnswer: item.canonicalAnswer,
+          points: pts,
+          maxPoints: 2,
+          status: pts === 2 ? `correct` : `wrong`,
+          note: item.explanation
+        });
+      });
+
+      const totalScore = scoreItem1 + scoreItem2 + scoreItem3 + scoreItem4;
+      const percentage = (totalScore / MAX_SCORE) * 100;
+      const grade = computeChileanGrade(totalScore);
+
+      return {
+        scoreItem1,
+        scoreItem2,
+        scoreItem3,
+        scoreItem4,
+        totalScore,
+        percentage,
+        grade,
+        passed: grade >= 4.0,
+        reviewRows
+      };
+    }
+
+    // ==================== ENVÍO Y RESULTADOS ====================
+    function handleManualSubmit(btn) {
+      if (examState.phase !== `active`) return;
+      if (!submitArmed) {
+        submitArmed = true;
+        if (btn) btn.textContent = `Confirmar envío definitivo`;
+        const cancelBtn = document.getElementById(`btn-cancel-submit`);
+        if (cancelBtn) cancelBtn.classList.remove(`hidden`);
+        return;
+      }
+      submitArmed = false;
+      finishExam(`manual`);
+    }
+
+    function cancelManualSubmit() {
+      submitArmed = false;
+      const btn = document.getElementById(`btn-submit-exam`);
+      const cancelBtn = document.getElementById(`btn-cancel-submit`);
+      if (btn) btn.textContent = `Finalizar y Enviar Evaluación`;
+      if (cancelBtn) cancelBtn.classList.add(`hidden`);
+    }
+
+    function finishExam(reason) {
+      stopTimer();
+      examState.phase = `finished`;
+      examState.finishReason = reason;
+      examState.results = evaluateAllAnswers();
+      saveState();
+      renderResultsScreen();
+    }
+
+    function renderResultsScreen() {
+      const loginScreen = document.getElementById(`login-screen`);
+      const examScreen = document.getElementById(`exam-screen`);
+      const resultsScreen = document.getElementById(`results-screen`);
+      if (loginScreen) loginScreen.classList.add(`hidden`);
+      if (examScreen) examScreen.classList.add(`hidden`);
+      if (resultsScreen) resultsScreen.classList.remove(`hidden`);
+
+      const res = examState.results || evaluateAllAnswers();
+      const elapsedSec = TOTAL_TIME_SECONDS - examState.remainingSeconds;
+      const eMin = Math.floor(elapsedSec / 60);
+      const eSec = elapsedSec % 60;
+      const elapsedFormatted = `${String(eMin).padStart(2, `0`)}:${String(eSec).padStart(2, `0`)}`;
+
+      const reasonBadge = document.getElementById(`result-reason-badge`);
+      if (reasonBadge) {
+        if (examState.finishReason === `infraction`) {
+          reasonBadge.className = `pill-badge pill-error`;
+          reasonBadge.textContent = `Cerrado por sanción (2° infracción)`;
+        } else if (examState.finishReason === `timeout`) {
+          reasonBadge.className = `pill-badge pill-yellow`;
+          reasonBadge.textContent = `Tiempo agotado (40:00)`;
+        } else {
+          reasonBadge.className = `pill-badge pill-green`;
+          reasonBadge.textContent = `Evaluación enviada correctamente`;
+        }
+      }
+
+      const metaEl = document.getElementById(`result-student-meta`);
+      if (metaEl) {
+        metaEl.textContent = `${examState.studentName} · ${examState.studentCourse} · Tiempo utilizado: ${elapsedFormatted}`;
+      }
+
+      const statusNote = document.getElementById(`result-status-note`);
+      if (statusNote) {
+        statusNote.textContent = examState.finishReason === `infraction`
+          ? `Se aplicó el cierre automático tras el 2° intento de cambio de pestaña o pérdida de foco, evaluando las respuestas guardadas hasta ese momento.`
+          : `Calificación calculada con escala de 1,2 a 7,0 al 60% de exigencia (aprobación con 21 puntos = nota 4,0).`;
+      }
+
+      const gradeCard = document.getElementById(`grade-card`);
+      const gradeVal = document.getElementById(`final-grade-value`);
+      const gradeChip = document.getElementById(`final-grade-chip`);
+      const scoreDetail = document.getElementById(`final-score-detail`);
+      const scaleFill = document.getElementById(`scale-fill-bar`);
+
+      if (gradeCard) gradeCard.setAttribute(`data-passed`, res.passed ? `true` : `false`);
+      if (gradeVal) gradeVal.textContent = formatGrade(res.grade);
+      if (gradeChip) {
+        gradeChip.className = res.passed ? `pill-badge pill-green` : `pill-badge pill-pink`;
+        gradeChip.textContent = res.passed ? `Aprobado` : `Bajo nota 4,0`;
+      }
+      if (scoreDetail) {
+        scoreDetail.textContent = `${formatScore(res.totalScore)} / ${MAX_SCORE} puntos (${res.percentage.toFixed(1).replace(`.`, `,`)}%)`;
+      }
+      if (scaleFill) {
+        scaleFill.style.width = `${Math.min(100, Math.max(0, res.percentage)).toFixed(1)}%`;
+      }
+
+      const breakdown = document.getElementById(`section-breakdown-grid`);
+      if (breakdown) {
+        breakdown.innerHTML = `
+          <div class="summary-tile">
+            <span class="kicker">Ítem I · Grupos Funcionales</span>
+            <span class="meta-value">${formatScore(res.scoreItem1)} / 6 pts</span>
+          </div>
+          <div class="summary-tile">
+            <span class="kicker">Ítem II · Alternativas</span>
+            <span class="meta-value">${formatScore(res.scoreItem2)} / 10 pts</span>
+          </div>
+          <div class="summary-tile">
+            <span class="kicker">Ítem III · Desafío</span>
+            <span class="meta-value">${formatScore(res.scoreItem3)} / 3 pts</span>
+          </div>
+          <div class="summary-tile">
+            <span class="kicker">Ítem IV · Desarrollo</span>
+            <span class="meta-value">${formatScore(res.scoreItem4)} / 16 pts</span>
+          </div>
+        `;
+      }
+
+      const reviewList = document.getElementById(`review-list`);
+      if (reviewList) {
+        reviewList.innerHTML = res.reviewRows.map(row => {
+          const pillCls = row.status === `correct` ? `pill-green` : (row.status === `partial` ? `pill-yellow` : `pill-pink`);
+          return `
+            <div class="review-row" data-status="${row.status}">
+              <div>
+                <div style="font-weight:700;">${row.title}</div>
+                <div style="font-size:0.875rem; color: var(--on-surface-variant);">${row.note}</div>
+              </div>
+              <div style="font-size:0.9rem;">
+                <div><strong>Tu respuesta:</strong> ${escapeHtmlAttr(row.userAnswer)}</div>
+                <div><strong>Pauta:</strong> ${escapeHtmlAttr(row.expectedAnswer)}</div>
+              </div>
+              <div>
+                <span class="pill-badge ${pillCls}">${formatScore(row.points)} / ${row.maxPoints} pt${row.maxPoints > 1 ? `s` : ``}</span>
+              </div>
+            </div>
+          `;
+        }).join(``);
+      }
+
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    function downloadReport() {
+      const res = examState.results;
+      if (!res) return;
+      const lines = [
+        `CONTROL N°2: GRUPOS FUNCIONALES - QUÍMICA ORGÁNICA (II° MEDIO)`,
+        `Profesora: Katherine Espinoza V.`,
+        `------------------------------------------------------------`,
+        `Estudiante: ${examState.studentName}`,
+        `Curso: ${examState.studentCourse}`,
+        `Motivo de cierre: ${examState.finishReason}`,
+        `Advertencias registradas: ${examState.infractions}/2`,
+        `Puntaje Total: ${formatScore(res.totalScore)} / ${MAX_SCORE} puntos (${res.percentage.toFixed(1)}%)`,
+        `Calificación Final (escala 1,2 - 7,0 al 60%): ${formatGrade(res.grade)}`,
+        `------------------------------------------------------------`,
+        `DESGLOSE:`,
+        `Ítem I (Grupos funcionales): ${formatScore(res.scoreItem1)} / 6`,
+        `Ítem II (Selección múltiple): ${formatScore(res.scoreItem2)} / 10`,
+        `Ítem III (Desafío): ${formatScore(res.scoreItem3)} / 3`,
+        `Ítem IV (Desarrollo): ${formatScore(res.scoreItem4)} / 16`,
+        `------------------------------------------------------------`,
+        `DETALLE POR PREGUNTA:`
+      ];
+      res.reviewRows.forEach(r => {
+        lines.push(`${r.title} -> [${formatScore(r.points)}/${r.maxPoints}] Respuesta: ${r.userAnswer} | Pauta: ${r.expectedAnswer}`);
+      });
+
+      const content = lines.join(`\n`);
+      const filename = `Control2_${examState.studentName.replace(/\s+/g, `_`)}.txt`;
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+          window.notebookAppApi.triggerFileDownload({
+            content,
+            contentType: `text/plain`,
+            encoding: `UTF-8`,
+            filename
+          });
+          return;
+        }
+      } catch (err) {
+        // Fallback a Blob URL
+      }
+
+      const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement(`a`);
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function handleResetExam(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar reinicio`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Nueva evaluación`;
+      stopTimer();
+      modalMode = null;
+      submitArmed = false;
+      cancelManualSubmit();
+      const modal = document.getElementById(`proctor-modal`);
+      if (modal) modal.classList.add(`hidden`);
+      examState = {
+        phase: `login`,
+        studentName: ``,
+        studentCourse: ``,
+        remainingSeconds: TOTAL_TIME_SECONDS,
+        infractions: 0,
+        finishReason: ``,
+        item1: {
+          1: { circled: false, name: `` },
+          2: { circled: false, name: `` },
+          3: { circled: false, name: `` },
+          4: { circled: false, name: `` },
+          5: { circled: false, name: `` },
+          6: { circled: false, name: `` }
+        },
+        item2: {},
+        item3: ``,
+        item4: {},
+        results: null
+      };
+      saveState();
+
+      const loginScreen = document.getElementById(`login-screen`);
+      const examScreen = document.getElementById(`exam-screen`);
+      const resultsScreen = document.getElementById(`results-screen`);
+      if (examScreen) examScreen.classList.add(`hidden`);
+      if (resultsScreen) resultsScreen.classList.add(`hidden`);
+      if (loginScreen) loginScreen.classList.remove(`hidden`);
+
+      const nameInput = document.getElementById(`student-name`);
+      const courseSelect = document.getElementById(`student-course`);
+      if (nameInput) nameInput.value = ``;
+      if (courseSelect) courseSelect.value = ``;
+    }
+
+    // ==================== INICIALIZACIÓN ====================
+    async function initApp() {
+      await loadInitialState();
+
+      if (examState.phase === `active`) {
+        enterActiveExamView();
+      } else if (examState.phase === `finished`) {
+        renderResultsScreen();
+      } else {
+        const loginScreen = document.getElementById(`login-screen`);
+        if (loginScreen) loginScreen.classList.remove(`hidden`);
+      }
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (err) {
+        // Ignorado fuera del host
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
